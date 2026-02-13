@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CUSTOMIZE: Browser tab title -->
+    <title>Will You Be My Valentine?</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-elements">
+        <!-- Hearts and bears will be added here by JavaScript -->
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="container">
+        <h1 id="valentineTitle"></h1>
+        
+        <!-- Music Player -->
+        <div id="musicControls" class="music-controls">
+            <button id="musicToggle" class="music-btn">🎵 Play Music</button>
+            <audio id="bgMusic" loop>
+                <source id="musicSource" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+
+        <!-- First Question -->
+        <div class="question-section" id="question1">
+            <h2 id="question1Text"></h2>
+            <button class="cute-btn" onclick="moveButton(this)" id="yesBtn1"></button>
+            <button class="cute-btn" onclick="moveButton(this)" id="noBtn1"></button>
+            <!-- CUSTOMIZE: Secret answer text -->
+            <div class="secret-answer">
+                <button class="cute-btn special" onclick="showNextQuestion(2)" id="secretAnswerBtn"></button>
+            </div>
+        </div>
+
+        <!-- Second Question (Love Meter) -->
+        <div class="question-section hidden" id="question2">
+            <h2 id="question2Text"></h2>
+            <!-- Love meter settings: min="0" max="10000" -->
+            <div class="love-meter">
+                <input type="range" min="0" max="10000" value="100" class="slider" id="loveMeter">
+                <p>
+                    <span class="love-value-container"><span id="startText"></span> (<span id="loveValue">100</span>%)</span>
+                    <span id="extraLove" class="hidden"></span>
+                </p>
+            </div>
+            <button class="cute-btn" onclick="showNextQuestion(3)" id="nextBtn"></button>
+        </div>
+
+        <!-- Final Question -->
+        <div class="question-section hidden" id="question3">
+            <h2 id="question3Text"></h2>
+            <button class="cute-btn final-yes" onclick="celebrate()" id="yesBtn3"></button>
+            <button class="cute-btn" onclick="moveButton(this)" id="noBtn3"></button>
+        </div>
+
+        <!-- CUSTOMIZE: Celebration message -->
+        <div class="celebration hidden" id="celebration">
+            <h2 id="celebrationTitle"></h2>
+        </div>
+
+            <!-- LOVE STORY SECTION -->
+        <div class="love-story hidden" id="loveStory">
+            <div class="love-content">
+                <div class="photo-gallery">
+                    <div class="photo-card">
+                        <img src="foto1.jpg" alt="Memory 1">
+                    </div>
+                    <div class="photo-card">
+                        <img src="foto2.jpg" alt="Memory 2">
+                    </div>
+                    <div class="photo-card">
+                        <img src="foto3.jpg" alt="Memory 3">
+                    </div>
+                </div>
+                
+                <h2 class="love-title">Happy Valentine's Day, My Black Cat 🖤</h2>
+
+                <p class="love-text">
+                    I want to stay by your side through every chapter of your life, witnessing your growth, celebrating your accomplishments, and being there through every challenge you face. I want to be someone you can always lean on, a steady presence who shares both the quiet, ordinary days and the moments that take your breath away. I want you to know that you are so precious to me, and I am endlessly grateful that you came into my life. Every day with you fills my heart with joy, warmth, and love I never knew was possible.
+                    <br><br>
+                    Please never doubt my love, it is boundless, unwavering, and eternal. My heart, my life, and every part of me belong to you entirely. Thank you for letting me be part of your world, for trusting me, and for simply being you. I will always cherish, protect, and love you with everything I am. You are my treasure, my heart, and my everything. I love you endlessly, and I will always be here for you.
+                </p>
+                <p class="closing-text"> 
+                    With Lots of Love, Adam.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="theme.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 
